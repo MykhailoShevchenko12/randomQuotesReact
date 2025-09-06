@@ -1,0 +1,10 @@
+.favoriteQuoteContainer {
+  width: 20rem;
+  background-color: whitesmoke;
+  color: #454545;
+  padding: 10px;
+  margin: 10px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  font-weight: bold;
+}

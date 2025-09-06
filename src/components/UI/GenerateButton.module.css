@@ -1,0 +1,15 @@
+.button {
+  width: 150px;
+  height: 35px;
+  border-radius: 5px;
+  background-color: #112d49; /* dark navy */
+  color: #ffcc00; /* golden text */
+  border: 2px solid #ffcc00;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.button:hover {
+  background-color: #ffcc00;
+  color: #112d49;
+}
