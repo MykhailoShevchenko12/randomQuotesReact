@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { BsChatRightQuote } from 'react-icons/bs';
 import { MdFavorite, MdFavoriteBorder } from 'react-icons/md';
 import './App.css';
@@ -10,12 +10,8 @@ import FavoriteQuotes from './components/Quote/FavoriteQuotes';
 const API_URL = 'https://quoteslate.vercel.app/api/quotes/random';
 
 function App() {
-  const [randomQuote, setRandomQuote] = useState({});
+  const [currentQuote, setCurrentQuote] = useState({});
   const [favorites, setFavorites] = useState([]);
-
-  useEffect(() => {
-    getRandomQuote();
-  }, []);
 
   const getRandomQuote = async () => {
     const response = await fetch(API_URL);
@@ -27,11 +23,11 @@ function App() {
       author,
       isFavorite: false,
     };
-    setRandomQuote(newQuote);
+    setCurrentQuote(newQuote);
   };
 
   const toggleFavorites = (currentQuote) => {
-    setRandomQuote((quote) => ({ ...quote, isFavorite: !quote.isFavorite }));
+    setCurrentQuote((quote) => ({ ...quote, isFavorite: !quote.isFavorite }));
     setFavorites((favorites) => {
       const exist = favorites.some((quote) => quote.id === currentQuote.id);
       if (exist) {
@@ -52,15 +48,15 @@ function App() {
   return (
     <div className="App">
       <h1>Random Quotes App</h1>
-      <Quote randomQuote={randomQuote} />
+      <Quote currentQuote={currentQuote} />
       <div className="button-container">
         <GenerateButton onClick={getRandomQuote} icon={<BsChatRightQuote />} />
         <FavoritesBtn
-          randomQuote={randomQuote}
+          currentQuote={currentQuote}
           favorites={favorites}
           filledIcon={<MdFavorite />}
           unfilledIcon={<MdFavoriteBorder />}
-          onClick={() => toggleFavorites(randomQuote)}
+          onClick={() => toggleFavorites(currentQuote)}
         />
       </div>
       <FavoriteQuotes favorites={favorites} />

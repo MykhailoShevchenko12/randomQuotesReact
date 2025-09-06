@@ -1,9 +1,9 @@
 import styles from './FavoritesBtn.module.css';
 
-function FavoritesBtn({ randomQuote, filledIcon, unfilledIcon, onClick }) {
+function FavoritesBtn({ currentQuote, filledIcon, unfilledIcon, onClick }) {
   return (
     <button className={styles.favoritesBtn} onClick={onClick}>
-      {randomQuote.isFavorite ? filledIcon : unfilledIcon}
+      {currentQuote.isFavorite ? filledIcon : unfilledIcon}
     </button>
   );
 }
