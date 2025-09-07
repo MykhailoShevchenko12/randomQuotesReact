@@ -51,13 +51,15 @@ function App() {
       <Quote currentQuote={currentQuote} />
       <div className="button-container">
         <GenerateButton onClick={getRandomQuote} icon={<BsChatRightQuote />} />
-        <FavoritesBtn
-          currentQuote={currentQuote}
-          favorites={favorites}
-          filledIcon={<MdFavorite />}
-          unfilledIcon={<MdFavoriteBorder />}
-          onClick={() => toggleFavorites(currentQuote)}
-        />
+        {!!Object.keys(currentQuote).length && (
+          <FavoritesBtn
+            currentQuote={currentQuote}
+            favorites={favorites}
+            filledIcon={<MdFavorite />}
+            unfilledIcon={<MdFavoriteBorder />}
+            onClick={() => toggleFavorites(currentQuote)}
+          />
+        )}
       </div>
       <FavoriteQuotes favorites={favorites} />
     </div>
