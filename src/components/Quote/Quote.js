@@ -1,7 +1,11 @@
+import { useContext } from 'react';
 import styles from './Quote.module.css';
+import QuoteContext from '../context/QuoteContext';
 
-function Quote({ currentQuote }) {
+function Quote() {
+  const { currentQuote } = useContext(QuoteContext);
   const { quote, author } = currentQuote;
+
   return (
     <div className={styles.quoteContainer}>
       <p className={styles.quoteText}>{`"${
