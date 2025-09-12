@@ -1,7 +1,7 @@
 import { useContext } from 'react';
 import FavoriteQuote from './FavoriteQuote';
 import styles from './FavoriteQuotes.module.css';
-import QuoteContext from '../context/QuoteContext';
+import QuoteContext from '../../context/QuoteContext';
 
 function FavoriteQuotes() {
   const { favorites } = useContext(QuoteContext);

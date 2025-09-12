@@ -7,4 +7,10 @@
   box-sizing: border-box;
   border-radius: 10px;
   font-weight: bold;
+  transition: background-color 0.3s ease;
+  cursor: pointer;
+}
+
+.favoriteQuoteContainer:hover {
+  background-color: grey;
 }

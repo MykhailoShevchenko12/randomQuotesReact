@@ -1,6 +1,6 @@
 import { useContext } from 'react';
 import styles from './GenerateButton.module.css';
-import QuoteContext from '../context/QuoteContext';
+import QuoteContext from '../../context/QuoteContext';
 
 function GenerateButton() {
   const {

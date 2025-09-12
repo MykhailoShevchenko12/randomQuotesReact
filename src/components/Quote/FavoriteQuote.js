@@ -1,8 +1,15 @@
+import { useContext } from 'react';
 import styles from './FavoriteQuote.module.css';
+import QuoteContext from '../../context/QuoteContext';
 
 function FavoriteQuote({ quote }) {
+  const { favorites, setFavorites, removeFromFavorites } =
+    useContext(QuoteContext);
   return (
-    <div className={styles.favoriteQuoteContainer}>
+    <div
+      className={styles.favoriteQuoteContainer}
+      onDoubleClick={() => removeFromFavorites(quote, favorites, setFavorites)}
+    >
       <p>{quote.quote}</p>
       <p>© {quote.author}</p>
     </div>

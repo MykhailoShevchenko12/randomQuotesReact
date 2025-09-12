@@ -1,8 +1,8 @@
 import { useContext } from 'react';
 import styles from './FavoritesBtn.module.css';
-import QuoteContext from '../context/QuoteContext';
+import QuoteContext from '../../context/QuoteContext';
 
-function FavoritesBtn() {
+function FavoriteBtn() {
   const {
     currentQuote,
     toggleFavorites,
@@ -24,4 +24,4 @@ function FavoritesBtn() {
   );
 }
 
-export default FavoritesBtn;
+export default FavoriteBtn;
