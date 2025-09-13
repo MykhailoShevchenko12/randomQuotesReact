@@ -8,11 +8,11 @@ function Quote() {
 
   return (
     <div className={styles.quoteContainer}>
-      <p className={styles.quoteText}>{`"${
-        quote === undefined ? 'Click the button to get random quote!' : quote
-      }"`}</p>
       <p className={styles.quoteText}>
-        © {author === undefined ? 'from admin with love' : author}
+        {quote ? `"${quote}"` : 'Click the button to get random quote!'}
+      </p>
+      <p className={styles.quoteText}>
+        © {author ? author : 'from admin with love'}
       </p>
     </div>
   );

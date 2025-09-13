@@ -3,12 +3,14 @@ import styles from './FavoriteQuote.module.css';
 import QuoteContext from '../../context/QuoteContext';
 
 function FavoriteQuote({ quote }) {
-  const { favorites, setFavorites, removeFromFavorites } =
+  const { currentQuote, favorites, setFavorites, removeFromFavorites } =
     useContext(QuoteContext);
   return (
     <div
       className={styles.favoriteQuoteContainer}
-      onDoubleClick={() => removeFromFavorites(quote, favorites, setFavorites)}
+      onDoubleClick={() =>
+        removeFromFavorites(quote, currentQuote, favorites, setFavorites)
+      }
     >
       <p>{quote.quote}</p>
       <p>© {quote.author}</p>

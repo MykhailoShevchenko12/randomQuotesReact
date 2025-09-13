@@ -1,16 +1,19 @@
 .favoriteQuoteContainer {
-  width: 20rem;
+  width: 22rem;
   background-color: whitesmoke;
   color: #454545;
   padding: 10px;
   margin: 10px;
   box-sizing: border-box;
   border-radius: 10px;
-  font-weight: bold;
   transition: background-color 0.3s ease;
   cursor: pointer;
 }
 
 .favoriteQuoteContainer:hover {
   background-color: grey;
+}
+
+.favoriteQuoteContainer p {
+  font-size: 18px;
 }

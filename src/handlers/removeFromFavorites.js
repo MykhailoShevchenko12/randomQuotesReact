@@ -1,7 +1,9 @@
-const removeFromFavorites = (quote, favorites, setFavorites) => {
-  const { id } = quote;
+const removeFromFavorites = (quote, currentQuote, favorites, setFavorites) => {
+  if (currentQuote.id === quote.id) {
+    currentQuote.isFavorite = !currentQuote.isFavorite;
+  }
   return setFavorites(
-    favorites.filter((selectedQuote) => selectedQuote.id !== id)
+    favorites.filter((selectedQuote) => selectedQuote.id !== quote.id)
   );
 };
 
